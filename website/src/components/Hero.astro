@@ -1,0 +1,24 @@
+---
+import { getDict } from '../i18n';
+
+const d = getDict(Astro.url);
+---
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow rise">{d.hero.eyebrow}</p>
+    <h1 class="rise">{d.hero.title}</h1>
+    <p class="lead rise">{d.hero.sub}</p>
+    <div class="cta rise">
+      <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>
+      <a class="btn btn-ghost" href={d.hero.ctaSecondaryHref}>{d.hero.ctaSecondary}</a>
+    </div>
+    <ul class="chips rise">
+      {d.hero.chips.map((c) => <li class="chip">{c}</li>)}
+    </ul>
+    <div class="shot-frame rise">
+      <img src="/shots/dark-overview.png" alt={d.hero.shotCaption} width="1440" height="900" loading="eager" />
+      <p class="shot-caption">{d.hero.shotCaption}</p>
+    </div>
+  </div>
+</section>

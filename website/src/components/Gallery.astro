@@ -1,0 +1,40 @@
+---
+import { getDict } from '../i18n';
+
+const d = getDict(Astro.url);
+---
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{d.gallery.eyebrow}</p>
+      <h2 class="sec-title">{d.gallery.title}</h2>
+      <p class="lead">{d.gallery.lead}</p>
+    </div>
+    <div class="gal-grid">
+      {d.gallery.shots.map((s) => (
+        <figure class="gal-item" style="margin:0">
+          {
+            s.img ? (
+              <>
+                <img src={s.img} alt={`${d.gallery.realPrefix}${s.label}`} loading="lazy" />
+                <figcaption class="gal-label">
+                  <span>{s.label}</span>
+                  <span class="cap">{d.gallery.realPrefix.trim()}</span>
+                </figcaption>
+              </>
+            ) : (
+              <>
+                <div class="shot-placeholder" style="border:0;border-radius:0;">
+                  <span class="ph-label">{s.label}</span>
+                  <span class="ph-note">{d.gallery.placeholderNote}</span>
+                </div>
+                <figcaption class="gal-label"><span>{s.label}</span></figcaption>
+              </>
+            )
+          }
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

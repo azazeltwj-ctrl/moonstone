@@ -1,0 +1,35 @@
+---
+import { getDict } from '../i18n';
+
+const d = getDict(Astro.url);
+const mark = { yes: '✓', part: '△', no: '✕', stale: '✕' } as const;
+---
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{d.why.eyebrow}</p>
+      <h2 class="sec-title">{d.why.title}</h2>
+      <p class="lead">{d.why.lead}</p>
+    </div>
+    <div class="table-scroll">
+      <table class="cmp">
+        <thead>
+          <tr>
+            {d.why.tableHead.map((h) => <th scope="col">{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {d.why.rows.map((r) => (
+            <tr>
+              <td class="feat">{r.f}</td>
+              <td><span class={`mark ${r.cm}`}>{mark[r.cm]}</span>{r.c}</td>
+              <td><span class={`mark ${r.mm}`}>{mark[r.mm]}</span>{r.m}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">{d.why.footnote}</p>
+  </div>
+</section>

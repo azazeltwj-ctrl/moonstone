@@ -1,0 +1,12 @@
+---
+import { getDict } from '../i18n';
+
+const d = getDict(Astro.url);
+---
+
+<section id="free" class="pledge">
+  <div class="wrap">
+    <p class="line">{d.pledge.line}</p>
+    <p class="note">{d.pledge.note}</p>
+  </div>
+</section>

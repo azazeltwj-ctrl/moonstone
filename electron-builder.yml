@@ -1,0 +1,31 @@
+appId: dev.moonstoneops.moonstone
+productName: Moonstone
+copyright: Copyright - 2026 tianweijiang
+directories:
+  output: dist_pkg
+icon: build/icon.ico
+# S3：GitHub Releases 更新通道（electron-updater github provider；本地构建生成 latest.yml 不上传，
+# 发布时 gh release upload exe/zip/latest.yml/SHA256SUMS.txt）
+publish:
+  - provider: github
+    owner: azazeltwj-ctrl
+    repo: moonstone
+files:
+  - out/**
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: zip
+      arch: [x64]
+  # Code signing must be configured before publishing a public release.
+  # Electron Builder 26: win.signtoolOptions
+  # signtoolOptions:
+  #   signingHashAlgorithms: [sha256]
+  #   certificateSubjectName: Your Corp Ltd
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${productName}-Setup-${version}.${ext}

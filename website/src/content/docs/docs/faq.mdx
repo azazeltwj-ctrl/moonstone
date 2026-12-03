@@ -1,0 +1,31 @@
+---
+title: FAQ
+description: Frequently asked questions about Moonstone — cerebro relationship, privacy, Elasticsearch compatibility, multi-cluster scope and licensing.
+---
+
+## What's the relationship with cerebro?
+
+Moonstone is an independently developed modern successor, not a fork. cerebro is no longer maintained and hasn't kept up with ES 8/9; Moonstone targets ES 7/8/9 as a local-first desktop app.
+
+## Does my data leave the machine?
+
+No. All cluster traffic is issued by the desktop app itself; credentials are encrypted at rest with OS-level storage (Electron `safeStorage`). No cloud, no telemetry.
+
+## Which Elasticsearch versions are supported?
+
+- **7.x** — designed to work; validated around 7.17.
+- **8.x** — mainline support, covering auth and TLS scenarios.
+- **9.x** — adapted with 8.x API semantics.
+- **OpenSearch** — not a compatibility target for now.
+
+## How far does multi-cluster go?
+
+Designed for operating 1–2 clusters at a time: zero-cleanup switching and every page follows the active cluster. Fleet-style management (grouping, batch operations) is explicitly out of the roadmap.
+
+## Is it really free?
+
+MIT — no feature gates. The optional Pro tier later will sell support, signed releases and update services, never features.
+
+## Windows only?
+
+Windows first. macOS and Linux builds are on the roadmap for the cross-platform milestone.

@@ -1,0 +1,168 @@
+/* ═══ D8 连接页 React 岛样式（cp- 前缀；三主题 token 全局继承） ══ */
+.cp-root{position:relative; height:100%; overflow:hidden}
+.cp-drag{height:12px; position:absolute; top:0; left:0; right:0; -webkit-app-region:drag; z-index:5}
+.cp-floatctl{position:absolute; top:6px; right:8px; z-index:20}
+.cp-floatctl .win-controls button{height:34px; border-radius:7px}
+.cp-starfield{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.9}
+
+.cp-split{position:relative; z-index:1; display:flex; height:100%; padding:52px 0 0}
+.cp-hero{flex:0 0 55%; position:relative; display:flex; flex-direction:column; justify-content:flex-start;
+  padding:58px 4.5vw 40px 7.5vw; overflow:hidden}
+.cp-pane{flex:1; display:flex; align-items:center; justify-content:flex-start; padding:24px 4.5vw 40px 1vw; position:relative}
+
+/* 品牌锁定行 */
+.cp-brandrow{display:flex; align-items:center; gap:16px; margin-bottom:32px}
+.cp-brandname{font-size:30px; font-weight:600; letter-spacing:.3px; line-height:1}
+.cp-gem-hero{position:relative; width:52px; height:52px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.cp-gem-hero .cp-glowring{position:absolute; inset:-16px; border-radius:18px; transform:rotate(45deg); display:block;
+  border:1px solid var(--accent-soft)}
+.cp-gem-big{position:relative; width:52px; height:52px; border-radius:13px; transform:rotate(45deg); display:block;
+  background:linear-gradient(135deg,var(--accent),var(--data)); overflow:hidden;
+  box-shadow:0 10px 34px var(--accent-soft), 0 0 0 1px var(--border)}
+.cp-gem-big::after{content:''; position:absolute; inset:-45%;
+  background:linear-gradient(115deg, transparent 41%, rgba(255,255,255,.72) 50%, transparent 59%);
+  transform:translateX(-130%); animation:cpGemShimmer 4.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes cpGemShimmer{0%,58%{transform:translateX(-130%)}78%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+.cp-gem-hero.tap .cp-gem-big{animation:cpGemTap 560ms cubic-bezier(.3,1.6,.4,1)}
+@keyframes cpGemTap{0%{transform:rotate(45deg) scale(1)}30%{transform:rotate(45deg) scale(.82)}60%{transform:rotate(45deg) scale(1.14)}100%{transform:rotate(45deg) scale(1)}}
+.cp-gem-hero .cp-tapring{position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px; border-radius:14px;
+  transform:rotate(45deg); border:1.5px solid var(--accent); opacity:0; pointer-events:none}
+.cp-gem-hero.tap .cp-tapring{animation:cpTapRing 620ms cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cpTapRing{0%{opacity:.8; scale:.5}100%{opacity:0; scale:2.6}}
+.cp-gem-hero .cp-tapspark{position:absolute; left:50%; top:50%; width:5px; height:5px; margin:-2.5px; border-radius:50%;
+  background:var(--accent); opacity:0; pointer-events:none}
+.cp-gem-hero.tap .cp-tapspark{animation:cpTapSpark 560ms cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes cpTapSpark{0%{opacity:1; translate:0 0; scale:1}100%{opacity:0; translate:var(--dx) var(--dy); scale:.4}}
+.cp-gem-hero .cp-spark{position:absolute; font-style:normal; color:var(--accent); opacity:0; pointer-events:none}
+.cp-gem-hero .sp1{top:-14px; right:-14px; font-size:15px; animation:cpGemSpark 4.6s infinite}
+.cp-gem-hero .sp2{bottom:-12px; left:-13px; font-size:11px; animation:cpGemSpark 4.6s 1.9s infinite}
+@keyframes cpGemSpark{0%,70%,100%{opacity:0; transform:scale(.3) rotate(0deg)}76%{opacity:1; transform:scale(1.2) rotate(24deg)}84%{opacity:0; transform:scale(.4) rotate(40deg)}}
+.cp-chip{font-size:10.5px; padding:2px 9px; border-radius:6px; border:1px solid var(--border); color:var(--fg2)}
+.cp-chip.ok{color:var(--green); border-color:rgba(76,214,141,.35)}
+
+/* 连接面板 */
+.cp-panel{width:min(400px,100%); background:var(--panel); border:1px solid var(--border); border-radius:20px;
+  padding:24px 24px 20px; position:relative; overflow:hidden}
+[data-theme="obsidian"] .cp-panel{box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.cp-view{min-height:120px}
+.cp-ph{font-size:11.5px; color:var(--fg3); letter-spacing:.4px; margin-bottom:10px}
+
+/* Alert */
+.cp-alert{display:flex; align-items:flex-start; gap:8px; position:relative; border-radius:8px; padding:8px 12px 8px 12px;
+  font-size:12.5px; margin-bottom:12px; overflow:hidden}
+.cp-alert::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px}
+.cp-alert.err{background:rgba(242,105,92,.09); border:1px solid rgba(242,105,92,.28)} .cp-alert.err::before{background:var(--red)}
+.cp-alert.ok{background:rgba(76,214,141,.09); border:1px solid rgba(76,214,141,.28)} .cp-alert.ok::before{background:var(--green)}
+.cp-alert.warn{background:rgba(240,185,90,.08); border:1px solid rgba(240,185,90,.28)} .cp-alert.warn::before{background:var(--yellow)}
+[data-theme="glacial"] .cp-alert.err{background:rgba(212,61,51,.06)}
+[data-theme="glacial"] .cp-alert.ok{background:rgba(18,133,92,.06)}
+[data-theme="glacial"] .cp-alert.warn{background:rgba(154,103,0,.06)}
+.cp-aic{flex:none; margin-top:1.5px}
+.cp-alert.err .cp-aic{color:var(--red)} .cp-alert.warn .cp-aic{color:var(--yellow)} .cp-alert.ok .cp-aic{color:var(--green)}
+.cp-at{color:var(--fg); font-weight:650; margin-right:4px}
+.cp-am{color:var(--fg2)}
+
+/* 最近连接簿（v7：最近 3 个不同集群 · 一键重连） */
+.cp-rlist{display:flex; flex-direction:column}
+.cp-rrow{display:flex; align-items:center; gap:12px; padding:13px 2px; border-bottom:1px solid var(--border)}
+.cp-rrow:last-child{border-bottom:none}
+.cp-rmain{flex:1; min-width:0}
+.cp-r1{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.cp-rname{font-weight:650; font-size:13px; color:var(--fg)}
+.cp-r2{font-size:11px; color:var(--fg3); margin-top:2px; overflow-wrap:anywhere}
+.cp-r3{display:flex; align-items:center; gap:5px; font-size:10.5px; color:var(--fg3); margin-top:4px}
+.cp-r3 svg{width:11px; height:11px; color:var(--accent); flex:none}
+.cp-rempty{padding:26px 4px; text-align:center; color:var(--fg3); font-size:12.5px}
+.cp-dot{width:8px; height:8px; border-radius:50%; background:var(--yellow); flex:none}
+.cp-linkbtn{border:none; background:none; color:var(--accent); font-size:12px; font-weight:650; padding:0;
+  text-decoration:underline; text-underline-offset:3px}
+.cp-swaprow{text-align:center; margin-top:12px}
+
+/* 表单 */
+.cp-field{margin-bottom:12px}
+.cp-field label{display:block; font-size:12px; color:var(--fg2); margin-bottom:6px}
+.cp-field input[type=text], .cp-field input[type=password]{
+  width:100%; background:var(--raised); border:1px solid var(--border); border-radius:9px;
+  padding:10px 12px; font-size:13px; outline:none; transition:border-color 160ms, box-shadow 160ms;
+  font-family:inherit; color:var(--fg)}
+.cp-field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.cp-url-row{display:flex; align-items:center; gap:8px}
+.cp-url-row .eu-cmb{flex:none}
+.cp-url-host{flex:1; min-width:0}
+.cp-url-row input[type=text]{height:31px; padding:0 11px; box-sizing:border-box}
+.cp-field input.cp-file{font-size:12px; color:var(--fg2)}
+.cp-hint{font-size:11.5px; color:var(--fg3); margin-top:4px}
+.cp-seg{display:flex; gap:2px; background:var(--raised); border:1px solid var(--border); border-radius:8px; padding:2px}
+.cp-seg button{flex:1; border:none; background:none; color:var(--fg3); font-size:12.5px; padding:6px 0; border-radius:6px;
+  transition:color 150ms, background 150ms; font-family:inherit; cursor:pointer; color:var(--fg3)}
+.cp-seg button.on{background:var(--accent-soft); color:var(--accent); font-weight:650}
+.cp-adv{margin-bottom:12px; border:1px dashed var(--border); border-radius:8px}
+.cp-adv summary{list-style:none; cursor:pointer; font-size:12px; color:var(--fg3); padding:8px 12px; user-select:none}
+.cp-adv summary::-webkit-details-marker{display:none}
+.cp-advin{padding:2px 12px 12px}
+.cp-tlsopts{display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--fg2); margin-bottom:12px}
+.cp-chk{display:flex; align-items:center; gap:7px; cursor:pointer}
+.cp-chk input{accent-color:var(--accent)}
+
+/* easyui Button 形态（framer whileTap spring）。
+   2026-11-18 修复：原声明串进了非法 padding 段（少分号整条被弃）+ justify-content:flex-start，
+   主按钮文字左贴边；表单主按钮现为 HoldToConfirm 按住蓄能条，此处按钮全部居中。 */
+.cp-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none;
+  background:var(--raised); color:var(--fg); border-radius:9px; font-size:13.5px; font-weight:650;
+  padding:10px 18px; font-family:inherit; cursor:pointer; transition:filter 150ms; width:auto}
+.cp-btn.primary{background:var(--accent); color:var(--accent-ink, #141017)}
+.cp-btn:hover{filter:brightness(1.06)}
+.cp-btn.lg{width:100%; padding:11px 18px; font-size:14px}
+.cp-btn.sm{padding:8px 14px; font-size:12px; flex:none}
+.cp-btn:disabled{opacity:.72; cursor:default}
+
+/* 失败态按钮排（重试+修改并排，替代下划线链接） */
+.cp-btnrow{display:flex; gap:8px}
+.cp-btnrow .cp-btn{flex:1}
+
+/* 终端握手日志 */
+.cp-term{font-family:ui-monospace,'Cascadia Mono','SF Mono',Consolas,monospace; font-size:12px; line-height:2;
+  min-height:168px; max-height:168px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end;
+  border:1px solid var(--border); border-radius:10px; background:rgba(0,0,0,.22); padding:12px 16px; margin-bottom:12px}
+[data-theme="glacial"] .cp-term{background:var(--raised)}
+.cp-tl{display:flex; align-items:baseline; gap:8px}
+.cp-pfx{color:var(--accent); flex:none}
+.cp-tt{flex:1; color:var(--fg2); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cp-tt.err{color:var(--red); white-space:normal; overflow:visible; text-overflow:clip; word-break:break-all}
+.cp-ms{color:var(--fg3); font-size:10.5px; flex:none}
+.cp-ok{color:var(--green); flex:none}
+.cp-er{color:var(--red); flex:none}
+.cp-progress{height:3px; border-radius:2px; background:var(--raised); overflow:hidden; margin-bottom:12px}
+.cp-progress i{display:block; height:100%; width:0; background:var(--accent); border-radius:2px}
+
+/* 进入过场 v2（2026-11-18 重构）：点阵行进环 + 彗星弧 + 品牌 O。
+   旧版烂根：veil 写成 justify-content:flex-start + 非法 padding 串（少分号整条被弃），
+   .cp-ering 无锚点 absolute 全部堆到页面顶端切半。
+   v2 只用 transform/opacity 合成器动画（无 filter/blur/逐帧重绘），88% 底透出星尘。 */
+.cp-veil{position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+  background:color-mix(in srgb, var(--bg) 88%, transparent)}
+.cp-enter{display:flex; flex-direction:column; align-items:center; gap:28px}
+.cp-eringwrap{position:relative; width:136px; height:136px; display:flex; align-items:center; justify-content:center}
+.cp-ering-dots, .cp-ering-comet{position:absolute; inset:0; width:100%; height:100%}
+.cp-ering-dots circle, .cp-ering-comet circle{transform-box:view-box; transform-origin:center}
+.cp-ering-dots circle{animation:cpSpin 18s linear infinite reverse}
+.cp-ering-comet circle{animation:cpSpin 1.8s linear infinite}
+@keyframes cpSpin{to{transform:rotate(360deg)}}
+.cp-egem{width:68px; height:68px; border-radius:20px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--accent-soft); box-shadow:0 0 30px var(--accent-soft)}
+.cp-et{font-size:14px; color:var(--fg2); letter-spacing:1px}
+.cp-et b{color:var(--fg)}
+
+/* 全页点击星尘 */
+.cp-dust{position:fixed; width:4px; height:4px; border-radius:50%; background:var(--accent); pointer-events:none;
+  z-index:98; opacity:0; animation:cpDust 620ms cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes cpDust{0%{opacity:.95; translate:0 0; scale:1}100%{opacity:0; translate:var(--dx) var(--dy); scale:.3}}
+
+@media (prefers-reduced-motion:reduce){
+  .cp-ering-dots circle, .cp-ering-comet circle{animation:none!important}
+}
+@media (max-width:1024px){
+  .cp-split{flex-direction:column; overflow:auto; height:auto; min-height:100%}
+  .cp-pane{padding:12px 6vw 40px}
+  .cp-root{overflow:auto}
+}

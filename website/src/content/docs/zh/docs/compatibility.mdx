@@ -1,0 +1,27 @@
+---
+title: 兼容性
+description: Moonstone 支持的 Elasticsearch 版本、认证方式与平台。
+---
+
+## Elasticsearch
+
+| 版本 | 状态 |
+| --- | --- |
+| 7.x | 设计支持，建议 7.17 附近验证 |
+| 8.x | 主线支持（覆盖认证与 TLS） |
+| 9.x | 按 8.x API 语义适配 |
+| OpenSearch | 暂不作为兼容目标 |
+
+## 认证与 TLS
+
+- 无认证、Basic Auth、API Key
+- HTTP 与 HTTPS
+- 自签 CA 与跳过校验选项
+
+## 平台
+
+| 平台 | 状态 |
+| --- | --- |
+| Windows 10/11 | 当前发布目标 |
+| macOS | 路线图（跨平台里程碑） |
+| Linux | 路线图（跨平台里程碑） |

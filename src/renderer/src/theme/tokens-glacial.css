@@ -1,0 +1,14 @@
+/* 方向 B · 冰川（亮）—— tokens 提取自原型 v2 */
+[data-theme="glacial"] {
+  --bg:#f7f8f9; --chrome:#ffffff; --panel:#ffffff; --raised:#f0f1f3;
+  --border:#e6e8ec; --hoverbg:#f0f1f3;
+  --fg:#111318; --fg2:#565b66; --fg3:#8b909b;
+  --green:#12855c; --yellow:#9a6700; --red:#d43d33;
+  --accent:#0069ed; --accent-soft:rgba(0,105,237,.08); --accent-ink:#ffffff; --data:#0e94b8; --violet:#8250df;
+  --sel:rgba(0,105,237,.2); --focus:var(--accent);
+  --radius:10px; --glass:0;
+  --shadow-pop:0 12px 30px rgba(16,24,40,.14);
+  color-scheme: light;
+}
+[data-theme="glacial"] .panel-card .panel-head{background:#fbfbfc; font-weight:550}
+[data-theme="glacial"] .editor-req{background:var(--raised)}

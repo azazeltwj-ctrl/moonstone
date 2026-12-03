@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="ms-stone" cx="36%" cy="28%" r="92%">
+      <stop offset="0" stop-color="#4A519B"/>
+      <stop offset="0.48" stop-color="#2D3268"/>
+      <stop offset="1" stop-color="#161936"/>
+    </radialGradient>
+    <linearGradient id="ms-moon" x1="20" y1="20" x2="62" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FF0D4"/>
+      <stop offset="0.55" stop-color="#8FB8FF"/>
+      <stop offset="1" stop-color="#C9A6FF"/>
+    </linearGradient>
+    <linearGradient id="ms-rim" x1="16" y1="36" x2="61" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DCE9FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#DCE9FF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#DCE9FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ms-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="ms-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  </defs>
+  <circle cx="48" cy="48" r="34" fill="url(#ms-stone)"/>
+  <circle cx="48" cy="48" r="33.5" fill="none" stroke="rgba(170,190,255,0.13)" stroke-width="0.9"/>
+  <circle cx="48" cy="48" r="32.6" fill="none" stroke="url(#ms-rim)" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="30 70" stroke-dashoffset="-8" transform="rotate(142 48 48)"/>
+  <ellipse cx="64" cy="66" rx="22" ry="17" fill="#B48CFF" opacity="0.13" filter="url(#ms-soft)"/>
+  <path d="M81.9 50.1 A34 34 0 1 0 50.1 81.9 A30 30 0 1 1 81.9 50.1 Z" fill="url(#ms-moon)" filter="url(#ms-glow)" opacity="0.5"/>
+  <path d="M81.9 50.1 A34 34 0 1 0 50.1 81.9 A30 30 0 1 1 81.9 50.1 Z" fill="url(#ms-moon)"/>
+</svg>
