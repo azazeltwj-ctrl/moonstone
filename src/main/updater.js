@@ -8,7 +8,7 @@ const { autoUpdater } = pkg
  * S3：Release 资产（exe/zip/latest.yml/SHA256SUMS）经 gh release upload 后，
  * 将 AUTO_UPDATE_ENABLED 置 true 即开启检查更新；alpha 期保持关闭。
  */
-const AUTO_UPDATE_ENABLED = false
+const AUTO_UPDATE_ENABLED = true
 const CHANNEL_DISABLED_MESSAGE = 'alpha 版本暂未启用自动更新，请从正式 Release 页面下载安装包'
 
 let eventsBound = false

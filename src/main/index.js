@@ -1,6 +1,5 @@
 import { app, BrowserWindow, shell, ipcMain } from 'electron'
 import { join } from 'node:path'
-import { copyFileSync, existsSync } from 'node:fs'
 import { registerIpc } from './ipc.js'
 import { openDb, closeDb } from './db.js'
 import { startRollup, stopRollup, stopCollector, getLatestSample, getLatestNodes } from './collector.js'
@@ -14,14 +13,10 @@ import { getSettings } from './settings.js'
 // 桌面观测台不依赖 GPU 重渲染；禁用硬件加速规避部分显卡下文字色块/合成 artifact
 app.disableHardwareAcceleration()
 
-// userData 固定为 AppData/Roaming/obsidian（electron 未打包时默认是 Electron/，
-// 会让 dev 实例、测试实例、打包实例各开各的库/连接文件）
-app.setPath('userData', join(app.getPath('appData'), 'obsidian'))
-const legacyConn = join(app.getPath('appData'), 'Electron', 'connections.json')
-const newConn = join(app.getPath('userData'), 'connections.json')
-if (existsSync(legacyConn) && !existsSync(newConn)) {
-  try { copyFileSync(legacyConn, newConn) } catch { /* 迁移失败不阻塞启动 */ }
-}
+// userData 品牌化 + dev/prod 隔离：打包版 %APPDATA%/Moonstone，dev %APPDATA%/Moonstone-dev。
+// 历史：v0.1.0-alpha.1 前固定为 %APPDATA%/obsidian（dev 与打包版共用，导致新装包继承本机测试连接）；
+// 该旧目录原样保留（未迁移未删除），需要旧连接可从 %APPDATA%/obsidian/connections.json 手动找回。
+app.setPath('userData', join(app.getPath('appData'), app.isPackaged ? 'Moonstone' : 'Moonstone-dev'))
 
 function registerWindowIpc() {
   const of = (e) => BrowserWindow.fromWebContents(e.sender)

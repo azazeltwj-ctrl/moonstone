@@ -95,7 +95,7 @@ const en = {
     items: [
       { q: 'What’s the relationship with cerebro?', a: 'Moonstone is an independently developed modern successor, not a fork. cerebro is no longer maintained and hasn’t kept up with ES 8/9; Moonstone targets ES 7/8/9 as a local-first desktop app.' },
       { q: 'Does my data leave the machine?', a: 'No. All cluster traffic is issued by the desktop app itself; credentials are encrypted at rest with OS-level storage. No cloud, no telemetry.' },
-      { q: 'Which Elasticsearch versions are supported?', a: '7.x (validated around 7.17), 8.x as the mainline, 9.x adapted with 8.x semantics. OpenSearch is not a compatibility target for now.' },
+      { q: 'Which Elasticsearch versions are supported?', a: '7.x (validated around 7.17), 8.x as the mainline, 9.x adapted with 8.x semantics; OpenSearch 2.x is compatible (validated on 2.19).' },
       { q: 'How far does multi-cluster go?', a: 'Designed for operating 1–2 clusters at a time: zero-cleanup switching, every page follows the active cluster. Fleet-style management (grouping, batch ops) is explicitly out of the roadmap.' },
       { q: 'Is it really free?', a: 'MIT — no feature gates. The optional Pro tier later will sell support, signed releases and update services, never features.' },
       { q: 'SmartScreen warns about an unknown publisher?', a: 'Alpha builds are not code-signed yet (an OV certificate is on the Pro roadmap). Click "More info → Run anyway" to install; we recommend verifying the SHA256 checksums attached to the Release page first.' },
