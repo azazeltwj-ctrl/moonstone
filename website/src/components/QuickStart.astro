@@ -1,0 +1,24 @@
+---
+import { getDict } from '../i18n';
+
+const d = getDict(Astro.url);
+---
+
+<section id="quickstart">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{d.quick.eyebrow}</p>
+      <h2 class="sec-title">{d.quick.title}</h2>
+      <p class="lead">{d.quick.lead}</p>
+    </div>
+    <div class="steps">
+      {d.quick.steps.map((s, i) => (
+        <div class="step">
+          <span class="num">{i + 1}</span>
+          <h3>{s.t}</h3>
+          <p>{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

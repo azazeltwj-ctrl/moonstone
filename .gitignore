@@ -1,0 +1,47 @@
+node_modules/
+out/
+dist/
+dist_pkg/
+coverage/
+
+# Local build/runtime artifacts
+*.local
+*.log
+dev*.log
+migrate*.log
+recover*.log
+shrink*.log
+es-diag.log
+audit-shim.js
+-
+
+# Local iteration artifacts
+_backup/
+_prototype/
+_tmp/
+.scratch/
+.tmp-learn/
+.zcode-ref/
+diag-out/
+shots/
+harness-engineering-guide/
+
+# Local-only diagnostics and exploratory design assets.
+# Some diagnostic scripts contain historical test-cluster endpoints or credentials.
+scripts/
+designs/
+src/renderer/src/__visualCheck.js
+
+# Historical strategy/audit/planning archives are local-only for the initial public release.
+docs/archive/
+plans/
+website/assets/
+
+# Personal machine config
+.npmrc
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

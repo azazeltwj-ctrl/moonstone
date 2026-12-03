@@ -1,0 +1,24 @@
+---
+import { getDict } from '../i18n';
+import { RELEASES_URL, APP_VERSION } from '../config';
+
+const d = getDict(Astro.url);
+// GitHub Releases 稳定下载 URL：latest/release 发布后自动生效
+const installer = `${RELEASES_URL}/latest/download/Moonstone-Setup-${APP_VERSION}.exe`;
+const zip = `${RELEASES_URL}/latest/download/Moonstone-${APP_VERSION}-win.zip`;
+---
+
+<section id="download" class="dl">
+  <div class="wrap">
+    <p class="eyebrow">{d.download.eyebrow}</p>
+    <h2 class="sec-title">{d.download.title}</h2>
+    <p class="lead">{d.download.status}</p>
+    <div class="cta">
+      <a class="btn btn-primary" href={installer} rel="noopener">{d.download.getInstaller}</a>
+      <a class="btn btn-ghost" href={zip} rel="noopener">{d.download.getZip}</a>
+      <a class="btn btn-ghost" href={RELEASES_URL} target="_blank" rel="noopener">{d.download.allReleases}</a>
+    </div>
+    <p class="dl-notice">{d.download.unsigned}</p>
+    <p class="footnote" style="text-align:center;margin-top:18px;"><a href={d.download.tryDemoHref} style="color:var(--accent);">{d.download.tryDemo}</a></p>
+  </div>
+</section>

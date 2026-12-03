@@ -1,0 +1,23 @@
+---
+import { getDict } from '../i18n';
+
+const d = getDict(Astro.url);
+---
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{d.features.eyebrow}</p>
+      <h2 class="sec-title">{d.features.title}</h2>
+      <p class="lead">{d.features.lead}</p>
+    </div>
+    <div class="feat-grid">
+      {d.features.items.map((it) => (
+        <article class="feat-card">
+          <h3>{it.name}</h3>
+          <p>{it.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
